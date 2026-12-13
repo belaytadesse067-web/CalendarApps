@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyCalendar</title>
+
+    <meta name="description"
+        content="MyCalendar - Offline Gregorian and Ethiopian Calendar">
+
+    <meta name="theme-color" content="#101827">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- APPLICATION CONTAINER -->
+    <!-- ============================= -->
+
+    <div class="app-container">
+
+        <!-- ============================= -->
+        <!-- SIDEBAR -->
+        <!-- ============================= -->
+
+        
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="brand">
+            <div class="brand-logo">CD</div>
+
+            <div class="brand-text">
+                <h2>MyCalendar</h2>
+                <p data-i18n="personalCalendar">Personal Calendar</p>
+            </div>
+        </div>
+
+        <button id="closeSidebar" class="close-sidebar"
+            type="button" title="Close Menu" data-i18n-title="closeMenu">
+            ✕
+        </button>
+
+    </div>
+
+    <div class="sidebar-menu">
+
+        <p class="menu-title" data-i18n="mainMenu">MAIN MENU</p>
+
+        <button class="nav-item active"
+                data-page="calendar" type="button">
+            <span>📅</span>
+            <span data-i18n="calendar">Calendar</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="events" type="button">
+            <span>🗓️</span>
+            <span data-i18n="events">Events</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="statistics" type="button">
+            <span>📊</span>
+            <span data-i18n="statistics">Statistics</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="notes" type="button">
+            <span>📝</span>
+            <span data-i18n="notes">Notes</span>
+        </button>
+
+        <p class="menu-title" data-i18n="personal">PERSONAL</p>
+
+        <button class="nav-item"
+            data-page="notifications" type="button">
+            <span>🔔</span>
+            <span data-i18n="notifications">Notifications</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="profile" type="button">
+            <span>👤</span>
+            <span data-i18n="myProfile">My Profile</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="settings" type="button">
+            <span>⚙️</span>
+            <span data-i18n="settings">Settings</span>
+        </button>
+
+        <p class="menu-title" data-i18n="other">OTHER</p>
+
+        <button class="nav-item"
+            data-page="backup" type="button">
+            <span>💾</span>
+            <span data-i18n="backupRestore">Backup & Restore</span>
+        </button>
+
+        <button class="nav-item"
+            data-page="about" type="button">
+            <span>ℹ️</span>
+            <span data-i18n="about">About</span>
+        </button>
+
+    </div>
+
+    <div class="sidebar-footer">
+        <p>MyCalendar</p>
+        <small>Version 1.0.0</small>
+    </div>
+
+</aside>
+
+
+
+        <!-- ============================= -->
+        <!-- MAIN CONTENT -->
+        <!-- ============================= -->
+
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button id="menuBtn" class="icon-btn"
+                        type="button" title="Open Menu">
+                        ☰
+                    </button>
+
+                    <div class="header-title">
+                        <h2>MyCalendar</h2>
+                        <p data-i18n="manageTime">Manage your time and events</p>
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button id="searchBtn" class="icon-btn"
+                        type="button" title="Search">
+                        🔍
+                    </button>
+
+                    <button id="notificationBtn" class="icon-btn"
+                        type="button" title="Notifications">
+                        🔔
+                    </button>
+
+                    <button id="settingsBtn" class="icon-btn"
+                        type="button" title="Settings">
+                        ⚙️
+                    </button>
+
+                    <button id="helpBtn" class="icon-btn"
+                        type="button" title="Help">
+                        ❔
+                    </button>
+
+                    <button id="profileBtn" class="icon-btn"
+                        type="button" title="Profile">
+                        👤
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- SEARCH SECTION -->
+
+            <section id="searchSection" class="search-section"
+                style="display: none;">
+
+                <input type="search" id="searchInput"
+                    placeholder="Search events and notes...">
+
+                <button id="searchSubmit" type="button">
+                    Search
+                </button>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- CALENDAR PAGE -->
+            <!-- ============================= -->
+
+            <section id="calendar" class="page active-page">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1>Calendar</h1>
+                        <p>View and manage your daily activities.</p>
+                    </div>
+
+                    <button id="addEventBtn"
+                        class="primary-btn" type="button">
+                        + Add Event
+                    </button>
+
+                </div>
+
+
+                <!-- CALENDAR TOOLBAR -->
+
+                <div class="calendar-toolbar">
+
+                    <div class="calendar-switch">
+
+                        <button id="gregorianBtn"
+                            class="calendar-type-btn active"
+                            data-m="greg" type="button">
+                            Gregorian
+                        </button>
+
+                        <button id="ethiopianBtn"
+                            class="calendar-type-btn"
+                            data-m="eth" type="button">
+                            Ethiopian
+                        </button>
+
+                    </div>
+
+                    <div class="month-navigation">
+
+                        <button id="prevMonthBtn"
+                            class="icon-btn" type="button"
+                            title="Previous Month">
+                            ❮
+                        </button>
+
+                        <h2 id="monthYear">December 2026</h2>
+
+                        <button id="nextMonthBtn"
+                            class="icon-btn" type="button"
+                            title="Next Month">
+                            ❯
+                        </button>
+
+                        <button id="todayBtn"
+                            class="secondary-btn" type="button">
+                            Today
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CALENDAR GRID -->
+
+                <div class="calendar-card">
+
+                    <div class="calendar-weekdays">
+
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+
+                    </div>
+
+                    <div id="calendarDays" class="calendar-days">
+                        <!-- JavaScript creates calendar days here -->
+                    </div>
+
+                </div>
+
+
+                <!-- SELECTED DATE INFORMATION -->
+
+                <div class="selected-date-card">
+
+                    <div class="selected-date-info">
+
+                        <h3>Selected Date</h3>
+
+                        <p id="selectedDate">
+                            Select a date
+                        </p>
+
+                        <p id="ethiopianDate">
+                            Ethiopian date
+                        </p>
+
+                    </div>
+
+                    <div class="selected-event-info">
+
+                        <h3>Events</h3>
+
+                        <span id="eventCount">0</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            
+<!-- ============================= -->
+<!-- EVENTS PAGE -->
+<!-- ============================= -->
+
+<section id="events" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h1 data-i18n="myEvents">My Events</h1>
+            <p data-i18n="manageEvents">Manage all your events and activities.</p>
+        </div>
+
+        <button id="eventsAddBtn"
+            class="primary-btn" type="button"
+            data-i18n="addEvent">
+            + Add Event
+        </button>
+
+    </div>
+
+    <div id="eventsList" class="events-list">
+        <!-- Events are displayed here -->
+    </div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- STATISTICS PAGE -->
+<!-- ============================= -->
+
+<section id="statistics" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="statistics">Statistics</h1>
+            <p data-i18n="statisticsOverview">Overview of your calendar activities.</p>
+        </div>
+    </div>
+
+    <div class="statistics-grid">
+
+        <div class="stat-card">
+            <h3 data-i18n="totalEvents">Total Events</h3>
+            <h2 id="totalEvents">0</h2>
+            <span data-i18n="allEvents">All events</span>
+        </div>
+
+        <div class="stat-card">
+            <h3 data-i18n="upcomingEvents">Upcoming Events</h3>
+            <h2 id="upcomingEvents">0</h2>
+            <span data-i18n="futureActivities">Future activities</span>
+        </div>
+
+        <div class="stat-card">
+            <h3 data-i18n="completedEvents">Completed Events</h3>
+            <h2 id="completedEvents">0</h2>
+            <span data-i18n="finishedActivities">Finished activities</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- NOTES PAGE -->
+<!-- ============================= -->
+
+<section id="notes" class="page">
+
+    <div class="page-header">
+
+        <div>
+            <h1 data-i18n="myNotes">My Notes</h1>
+            <p data-i18n="notesDescription">Write and save your personal notes.</p>
+        </div>
+
+    </div>
+
+    <div class="notes-card">
+
+        <label for="noteInput" data-i18n="writeNewNote">Write a new note</label>
+
+        <textarea id="noteInput"
+            placeholder="Write your note here..."
+            data-i18n-placeholder="notePlaceholder"></textarea>
+
+        <button id="saveNoteBtn"
+            class="primary-btn" type="button"
+            data-i18n="saveNote">
+            Save Note
+        </button>
+
+    </div>
+
+    <div class="notes-summary">
+        <h3>
+            <span data-i18n="totalNotes">Total Notes</span>:
+            <span id="totalNotes">0</span>
+        </h3>
+    </div>
+
+    <div id="notesList" class="notes-list">
+        <!-- Notes are displayed here -->
+    </div>
+
+</section>
+
+
+<!-- ============================= -->
+<!-- NOTIFICATIONS PAGE -->
+<!-- ============================= -->
+
+<section id="notifications" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="notifications">Notifications</h1>
+            <p data-i18n="notificationsDescription">Your reminders and calendar notifications.</p>
+        </div>
+    </div>
+
+    <div id="notificationsList"
+        class="notifications-list">
+
+        <div class="empty-state">
+            <span>🔔</span>
+            <h3 data-i18n="noNotifications">No Notifications</h3>
+            <p data-i18n="notificationsEmpty">Your notifications will appear here.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- ============================= -->
+            <!-- PROFILE PAGE -->
+            <!-- ============================= -->
+<section id="profile" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="myProfile">My Profile</h1>
+            <p data-i18n="profileDescription">
+                Manage your personal information.
+            </p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">👤</div>
+
+        <h2 id="profileName">My Name</h2>
+
+        <p id="profileEmail">
+            myemail@example.com
+        </p>
+
+        <hr>
+        <button id="editProfileBtn"
+    class="primary-btn"
+    type="button"
+    style="display: none;">
+    Edit Profile
+</button>
+
+        <form id="profileForm">
+
+            <label for="fullName" data-i18n="fullName">
+                Full Name
+            </label>
+
+            <input type="text" id="fullName"
+                placeholder="Enter your name"
+                data-i18n-placeholder="enterName">
+
+            <label for="emailAddress" data-i18n="emailAddress">
+                Email Address
+            </label>
+
+            <input type="email" id="emailAddress"
+                placeholder="Enter your email"
+                data-i18n-placeholder="enterEmail">
+
+            <label for="aboutMe" data-i18n="aboutMe">
+                About Me
+            </label>
+
+            <textarea id="aboutMe"
+                placeholder="Write something about yourself"
+                data-i18n-placeholder="aboutMePlaceholder"></textarea>
+
+            <button type="submit" class="primary-btn"
+                data-i18n="saveProfile">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+            <!-- ============================= -->
+            <!-- SETTINGS PAGE -->
+            <!-- ============================= -->
+
+           <!-- SETTINGS PAGE -->
+<section id="settings" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="settings">Settings</h1>
+            <p data-i18n="settingsDescription">
+                Customize your calendar application.
+            </p>
+        </div>
+    </div>
+
+    <div class="settings-card">
+
+        <div class="setting-item">
+
+            <div>
+                <h3 data-i18n="theme">Theme</h3>
+                <p data-i18n="themeDescription">
+                    Choose your application appearance.
+                </p>
+            </div>
+
+            <select id="themeSelect">
+                <option value="dark" data-i18n="dark">Dark</option>
+                <option value="light" data-i18n="light">Light</option>
+            </select>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+                <h3 data-i18n="language">Language</h3>
+                <p data-i18n="languageDescription">
+                    Choose your preferred language.
+                </p>
+            </div>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="am">አማርኛ</option>
+            </select>
+
+        </div>
+
+        <button id="saveSettingsBtn"
+            class="primary-btn" type="button"
+            data-i18n="saveSettings">
+            Save Settings
+        </button>
+
+    </div>
+
+</section>
+
+            <!-- BACKUP & RESTORE PAGE -->
+<section id="backup" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="backupRestore">Backup & Restore</h1>
+            <p data-i18n="backupDescription">
+                Protect your calendar data.
+            </p>
+        </div>
+    </div>
+
+    <div class="backup-card">
+
+        <div>
+            <h3 data-i18n="backupDatabase">Backup Database</h3>
+
+            <p data-i18n="backupInfo">
+                Save a copy of your calendar data.
+            </p>
+
+            <button id="backupBtn"
+                class="primary-btn" type="button"
+                data-i18n="downloadBackup">
+                Download Backup
+            </button>
+        </div>
+
+        <hr>
+
+        <div>
+            <h3 data-i18n="restoreDatabase">Restore Database</h3>
+
+            <p data-i18n="restoreInfo">
+                Restore your calendar from a backup file.
+            </p>
+
+            <div class="file-upload-wrapper">
+
+    <input type="file" id="restoreFile"
+        accept=".sqlite,.db,.bin"
+        class="file-input">
+
+    <label for="restoreFile" class="file-select-btn">
+        <span>📁</span>
+        <span data-i18n="chooseFile">Choose File</span>
+    </label>
+
+    <span id="restoreFileName" class="file-name"
+        data-i18n="noFileChosen">
+    
+    </span>
+
+</div>
+
+            <button id="restoreBtn"
+                class="secondary-btn" type="button"
+                data-i18n="restoreBackup">
+                Restore Backup
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- ============================= -->
+<!-- ABOUT PAGE -->
+<!-- ============================= -->
+
+<section id="about" class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 data-i18n="aboutTitle">About MyCalendar</h1>
+            <p data-i18n="aboutDescription">
+                Learn more about this application.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-card">
+
+        <div class="about-logo">📅</div>
+
+        <h2>MyCalendar</h2>
+
+        <p data-i18n="aboutIntro">
+            MyCalendar is an offline calendar application
+            that supports both Gregorian and Ethiopian calendars.
+        </p>
+
+        <p data-i18n="aboutFeatures">
+            You can manage events, notes, reminders and
+            personal activities.
+        </p>
+
+        <p>Version 1.0.0</p>
+
+        <p data-i18n="aboutPurpose">
+            Developed for personal calendar management.
+        </p>
+
+    </div>
+
+</section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="main-footer">
+                <p>© 2026 MyCalendar. All rights reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- ADD / EDIT EVENT MODAL -->
+    <!-- ============================= -->
+
+    <div id="eventModal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add New Event</h2>
+
+                <button id="closeEventModal"
+                    class="close-modal" type="button">
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="eventForm">
+
+                <div class="form-group">
+
+                    <label for="eventTitle">Event Title</label>
+
+                    <input type="text" id="eventTitle"
+                        placeholder="Enter event title"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventDate">Event Date</label>
+
+                    <input type="date" id="eventDate"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventTime">Event Time</label>
+
+                    <input type="time" id="eventTime">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventDescription">Description</label>
+
+                    <textarea id="eventDescription"
+                        placeholder="Enter event description"></textarea>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="submit" class="primary-btn">
+                        Save Event
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+<!-- HELP WINDOW -->
+<div id="helpModal" class="modal">
+
+    <div class="modal-content help-content">
+
+        <div class="modal-header">
+            <h2>❓ MyCalendar Help</h2>
+
+            <button id="closeHelpBtn"
+                class="close-modal-btn"
+                type="button">
+                &times;
+            </button>
+        </div>
+
+        <div class="help-body">
+
+            <h3>📅 How to Use Calendar</h3>
+            <p>View Gregorian and Ethiopian dates and navigate between months.</p>
+
+            <h3>📌 How to Add Events</h3>
+            <p>Create, edit, delete and manage your events.</p>
+
+            <h3>🔔 Notifications & Reminders</h3>
+            <p>View upcoming reminders and important activities.</p>
+
+            <h3>📝 How to Use Notes</h3>
+            <p>Create and manage your personal notes.</p>
+
+            <h3>⚙️ Settings & Language</h3>
+            <p>Change theme, language and calendar preferences.</p>
+
+            <h3>💾 Backup & Restore</h3>
+            <p>Download a database backup or restore your saved data.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT FILES -->
+    <!-- ============================= -->
+
+    <script src="lib/sql-wasm.js"></script>
+    <script src="js/language.js"></script>
+
+    <script src="js/ethiopian-calendar.js"></script>
+
+    <script src="js/calendar.js"></script>
+
+    <script src="js/database.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

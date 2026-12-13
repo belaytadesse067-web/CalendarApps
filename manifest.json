@@ -1,0 +1,25 @@
+
+{
+    "id": "./",
+    "name": "MyCalendar - Gregorian and Ethiopian Calendar",
+    "short_name": "MyCalendar",
+    "description": "Offline Gregorian and Ethiopian calendar with events, notes and reminders.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#101827",
+    "theme_color": "#0f6b37",
+    "categories": [
+        "productivity",
+        "utilities"
+    ],
+    "icons": [
+        {
+            "src": "icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
